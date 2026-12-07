@@ -150,9 +150,9 @@ test('renderPage names the email field for warmhole and labels it for screen rea
   assert.match(html, /<input [^>]*type="email" name="email" required placeholder="you@example\.com" autocomplete="email" aria-label="Email address">/)
 })
 
-test('renderPage includes the hidden honeypot field with the attributes warmhole expects', () => {
+test('renderPage keeps the honeypot field off-screen instead of hidden', () => {
   const html = renderPage({ ...post, subscribe: engineering })
-  assert.match(html, /<input type="text" name="website" tabindex="-1" autocomplete="off" hidden>/)
+  assert.match(html, /<div style="position:absolute;left:-10000px" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"><\/label><\/div>/)
 })
 
 test('renderPage gives the subscribe button a visible focus style', () => {

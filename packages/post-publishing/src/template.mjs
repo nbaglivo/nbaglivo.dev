@@ -90,7 +90,7 @@ function renderSubscribeForm({ siteId, lang }, buttonLabel = SUBSCRIBE_COPY[lang
 
   return `<form class="mt-2 flex flex-wrap gap-2.5" method="post" action="${WARMHOLE_URL}/sites/${siteId}/subscribe">
 						<input class="min-w-40 flex-1 rounded border border-[#e3ddd0] bg-white px-2.5 py-1.5 font-['IBM_Plex_Mono',monospace] text-sm text-[#38352f] placeholder:text-[#8a857b] focus:outline-2 focus:outline-offset-1 focus:outline-[#38352f]" type="email" name="email" required placeholder="${placeholder}" autocomplete="email" aria-label="${fieldLabel}">
-						<input type="text" name="website" tabindex="-1" autocomplete="off" hidden>
+						<div style="position:absolute;left:-10000px" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
 						<button class="${BUTTON_CLASSES}" type="submit">${buttonLabel}</button>
 					</form>`
 }
